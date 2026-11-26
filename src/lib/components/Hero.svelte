@@ -8,7 +8,6 @@
     ChevronRight,
     X,
   } from "lucide-svelte";
-  import { reveal } from "$lib/reveal";
 
   type Screenshot = {
     src: string;
@@ -239,7 +238,7 @@
 <section id="hero">
   <!-- Hero intro — always fills the viewport -->
   <div
-    class="relative min-h-[calc(100dvh-3.5rem)] flex flex-col items-center justify-center py-20 md:py-32 hero-gradient"
+    class="relative min-h-[calc(100dvh-3.5rem)] flex flex-col items-center justify-center py-20 md:py-32"
   >
     <div class="container mx-auto px-4 text-center relative z-10">
       <div class="max-w-4xl mx-auto space-y-8">
@@ -308,7 +307,7 @@
   </div>
 
   <!-- Screenshot Carousel (full width, below the fold) -->
-  <div class="py-16 md:py-24 relative w-full px-4 text-center" use:reveal={200}>
+  <div class="py-16 md:py-24 relative w-full px-4 text-center">
     <div
       class="mx-auto space-y-4"
       style="max-width: min(100%, calc((100vh - 8rem) * 16 / 9));"

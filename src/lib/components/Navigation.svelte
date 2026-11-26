@@ -1,242 +1,108 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { asset, resolve } from "$app/paths";
-  import { goto } from "$app/navigation";
-  import { throttle } from "$lib/utils";
+  import { Dialog } from "bits-ui";
   import { Menu, X } from "lucide-svelte";
-  import { Button } from "$lib/components/ui/button";
   import DiscordIcon from "$lib/components/icons/DiscordIcon.svelte";
 
-  let activeSection = $state("hero");
-  let mobileMenuOpen = $state(false);
-  const sections = ["hero", "about", "faq", "download"];
+  const DISCORD_URL = "https://discord.gg/vGpqEcxzRG";
 
-  // Check if we're on the home page
-  let isHomePage = $derived(
-    $page.url.pathname === resolve("/") || $page.url.pathname === "/",
-  );
+  const links = [
+    { label: "Features", href: resolve("/#features"), match: null },
+    { label: "Download", href: resolve("/#download"), match: null },
+    { label: "FAQ", href: resolve("/#faq"), match: null },
+    { label: "Wiki", href: resolve("/wiki"), match: "/wiki" },
+    { label: "Blog", href: resolve("/blog"), match: "/blog" },
+  ];
 
-  async function navigateToSection(e: MouseEvent, id: string) {
-    e.preventDefault();
-    mobileMenuOpen = false;
-    if (isHomePage) {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    } else {
-      // Navigate to home page first, then scroll to section
-      await goto(resolve("/"));
-      await tick();
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
-    }
-  }
+  let menuOpen = $state(false);
 
-  function updateActiveSection() {
-    if (!isHomePage) return;
-
-    for (const id of sections) {
-      const element = document.getElementById(id);
-      if (!element) continue;
-
-      const rect = element.getBoundingClientRect();
-      if (rect.top <= 100 && rect.bottom >= 100) {
-        activeSection = id;
-        break;
-      }
-    }
-  }
-
-  onMount(() => {
-    const throttledUpdate = throttle(updateActiveSection, 100);
-    window.addEventListener("scroll", throttledUpdate);
-    updateActiveSection();
-    return () => window.removeEventListener("scroll", throttledUpdate);
-  });
-
-  $effect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-  });
+  const isActive = (match: string | null) =>
+    match !== null && page.url.pathname.startsWith(match);
 </script>
 
-<header class="sticky top-0 z-50 h-14 border-b bg-background border-border">
-  <nav class="container mx-auto px-4 h-full flex items-center justify-between">
-    <a href={resolve("/")} class="flex items-center">
+<header class="sticky top-0 z-50 border-b border-line bg-ink">
+  <nav
+    aria-label="Main"
+    class="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 md:px-8"
+  >
+    <a href={resolve("/")} class="-m-1 p-1" aria-label="TCG Lightning home">
       <img
-        src={asset("/logo_full-sm.webp")}
-        alt="TCG Lightning"
-        width="480"
-        height="118"
-        class="h-8 w-auto"
+        src={asset("/logo_small.webp")}
+        alt=""
+        width="448"
+        height="234"
+        class="h-7 w-auto"
       />
     </a>
 
-    <!-- Desktop Navigation -->
-    <div class="hidden md:flex items-center gap-6">
+    <div class="hidden items-center gap-7 text-small md:flex">
+      {#each links as link (link.label)}
+        <a
+          href={link.href}
+          aria-current={isActive(link.match) ? "page" : undefined}
+          class="text-mist hover:text-bone aria-[current=page]:text-bone"
+          >{link.label}</a
+        >
+      {/each}
       <a
-        href={resolve("/#hero")}
-        onclick={(e) => navigateToSection(e, "hero")}
-        class="text-sm font-medium transition-colors hover:text-brand {isHomePage &&
-        activeSection === 'hero'
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        Home
-      </a>
-      <a
-        href={resolve("/#about")}
-        onclick={(e) => navigateToSection(e, "about")}
-        class="text-sm font-medium transition-colors hover:text-brand {isHomePage &&
-        activeSection === 'about'
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        About
-      </a>
-      <a
-        href={resolve("/#faq")}
-        onclick={(e) => navigateToSection(e, "faq")}
-        class="text-sm font-medium transition-colors hover:text-brand {isHomePage &&
-        activeSection === 'faq'
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        FAQ
-      </a>
-      <a
-        href={resolve("/#download")}
-        onclick={(e) => navigateToSection(e, "download")}
-        class="text-sm font-medium transition-colors hover:text-brand {isHomePage &&
-        activeSection === 'download'
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        Download
-      </a>
-      <a
-        href={resolve("/wiki")}
-        class="text-sm font-medium transition-colors hover:text-brand {$page.url.pathname.includes(
-          '/wiki',
-        )
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        Wiki
-      </a>
-      <a
-        href={resolve("/blog")}
-        class="text-sm font-medium transition-colors hover:text-brand {$page.url.pathname.includes(
-          '/blog',
-        )
-          ? 'text-brand'
-          : 'text-muted-foreground'}"
-      >
-        Blog
-      </a>
-      <a
-        href="https://discord.gg/vGpqEcxzRG"
+        href={DISCORD_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-sm font-medium transition-colors text-muted-foreground hover:text-brand"
+        class="inline-flex items-center gap-1.5 text-mist hover:text-bone"
       >
-        <DiscordIcon />
+        <DiscordIcon class="size-4" />
         Discord
       </a>
     </div>
 
-    <!-- Mobile Menu Button -->
-    <Button
-      variant="ghost"
-      size="icon"
-      class="md:hidden"
-      onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-      aria-label="Toggle menu"
-    >
-      {#if mobileMenuOpen}
-        <X class="size-5" />
-      {:else}
+    <Dialog.Root bind:open={menuOpen}>
+      <Dialog.Trigger
+        id="nav-menu-open"
+        class="-mr-2 grid size-10 place-items-center text-bone md:hidden"
+        aria-label="Open menu"
+      >
         <Menu class="size-5" />
-      {/if}
-    </Button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay
+          class="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+        />
+        <Dialog.Content
+          id="nav-menu"
+          class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-line bg-ink px-4 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
+        >
+          <Dialog.Title class="sr-only">Menu</Dialog.Title>
+          <div class="flex h-14 items-center justify-end">
+            <Dialog.Close
+              class="-mr-2 grid size-10 place-items-center text-bone"
+              aria-label="Close menu"
+            >
+              <X class="size-5" />
+            </Dialog.Close>
+          </div>
+          <nav aria-label="Mobile" class="flex flex-col text-lead">
+            {#each links as link (link.label)}
+              <a
+                href={link.href}
+                aria-current={isActive(link.match) ? "page" : undefined}
+                onclick={() => (menuOpen = false)}
+                class="border-b border-line py-4 text-bone">{link.label}</a
+              >
+            {/each}
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick={() => (menuOpen = false)}
+              class="inline-flex items-center gap-2 py-4 text-bone"
+            >
+              <DiscordIcon class="size-5" />
+              Discord
+            </a>
+          </nav>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   </nav>
-
-  <!-- Mobile Menu -->
-  {#if mobileMenuOpen}
-    <!-- Backdrop to close menu when clicking outside -->
-    <button
-      class="md:hidden fixed inset-0 top-14 z-30 bg-black/50"
-      onclick={() => (mobileMenuOpen = false)}
-      aria-label="Close menu"
-    ></button>
-
-    <!-- Menu panel -->
-    <div
-      class="md:hidden fixed top-14 right-0 z-40 w-64 h-[calc(100vh-3.5rem)] bg-background border-l border-border shadow-xl"
-    >
-      <nav class="p-4 flex flex-col gap-2">
-        <a
-          href={resolve("/#hero")}
-          onclick={(e) => navigateToSection(e, "hero")}
-          class="text-lg font-medium py-3 px-4 block hover:bg-secondary rounded-md transition-colors"
-        >
-          Home
-        </a>
-        <a
-          href={resolve("/#about")}
-          onclick={(e) => navigateToSection(e, "about")}
-          class="text-lg font-medium py-3 px-4 block hover:bg-secondary rounded-md transition-colors"
-        >
-          About
-        </a>
-        <a
-          href={resolve("/#faq")}
-          onclick={(e) => navigateToSection(e, "faq")}
-          class="text-lg font-medium py-3 px-4 block hover:bg-secondary rounded-md transition-colors"
-        >
-          FAQ
-        </a>
-        <a
-          href={resolve("/#download")}
-          onclick={(e) => navigateToSection(e, "download")}
-          class="text-lg font-medium py-3 px-4 block hover:bg-secondary rounded-md transition-colors"
-        >
-          Download
-        </a>
-        <a
-          href={resolve("/wiki")}
-          class="text-lg font-medium py-3 px-4 hover:bg-secondary rounded-md transition-colors"
-          onclick={() => (mobileMenuOpen = false)}
-        >
-          Wiki
-        </a>
-        <a
-          href={resolve("/blog")}
-          class="text-lg font-medium py-3 px-4 hover:bg-secondary rounded-md transition-colors"
-          onclick={() => (mobileMenuOpen = false)}
-        >
-          Blog
-        </a>
-        <a
-          href="https://discord.gg/vGpqEcxzRG"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-lg font-medium py-3 px-4 hover:bg-secondary rounded-md transition-colors text-muted-foreground hover:text-brand"
-          onclick={() => (mobileMenuOpen = false)}
-        >
-          <DiscordIcon class="size-5" />
-          Join Discord
-        </a>
-      </nav>
-    </div>
-  {/if}
 </header>

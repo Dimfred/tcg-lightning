@@ -10,7 +10,6 @@
     ExternalLink,
     Laptop,
   } from "lucide-svelte";
-  import { reveal } from "$lib/reveal";
   import {
     findAssetUrl,
     type GitHubRelease,
@@ -88,7 +87,7 @@
       class="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
     >
       <!-- Windows -->
-      <div use:reveal={0} class="h-full">
+      <div class="h-full">
         <Card.Root
           class="h-full hover:border-brand/50 transition-all duration-200"
         >
@@ -127,7 +126,7 @@
       </div>
 
       <!-- macOS -->
-      <div use:reveal={100} class="h-full">
+      <div class="h-full">
         <Card.Root
           class="h-full hover:border-brand/50 transition-all duration-200"
         >
@@ -189,7 +188,7 @@
       </div>
 
       <!-- Linux -->
-      <div use:reveal={200} class="h-full">
+      <div class="h-full">
         <Card.Root
           class="h-full hover:border-brand/50 transition-all duration-200"
         >

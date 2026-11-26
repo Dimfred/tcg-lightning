@@ -1,7 +1,6 @@
 <script lang="ts">
   import * as Card from "$lib/components/ui/card";
   import type { Component, SvelteComponent } from "svelte";
-  import { reveal } from "$lib/reveal";
 
   type Props = {
     icon: Component<any> | typeof SvelteComponent<any>;
@@ -13,7 +12,7 @@
   let { icon: Icon, title, description, delay = 0 }: Props = $props();
 </script>
 
-<div use:reveal={delay} class="h-full">
+<div class="h-full">
   <Card.Root
     class="group h-full hover:border-brand/50 transition-all duration-200 hover:shadow-lg hover:shadow-brand/5"
   >
