@@ -1,28 +1,26 @@
 # TCG Lightning
 
-> Free Magic: The Gathering deck builder for Windows, macOS, and Linux
+> Free Magic: The Gathering deck builder for Windows, macOS and Linux
 
 ## About
-TCG Lightning is a desktop application for building Magic: The Gathering decks. It supports all major formats and aims to build a complete MTG ecosystem — from deck building to online play.
+TCG Lightning is a desktop app for building Magic: The Gathering decks. Card search, the deck editor and your collection all work offline. An account is optional and syncs your data between devices.
 
 ## Key Pages
 - Homepage: https://tcg-lightning.com/
-- Blog: https://tcg-lightning.com/blog
+- Download: https://tcg-lightning.com/#download
 - Wiki: https://tcg-lightning.com/wiki
-- Download: https://github.com/dimfred/tcg-lightning/releases/latest
+- Blog: https://tcg-lightning.com/blog
+- Releases: https://github.com/dimfred/tcg-lightning/releases
 
 ## Features
-- Offline Scryfall card search across 90,000+ cards
-- EDHREC synergy scores, staples and inclusion rates
-- Automatic combo detection via Archidekt Combo Spellbook
-- AI deck assistant (OpenAI, Anthropic, Ollama)
-- Collection management with Manabox import
-- Proxy PDF generation for playtesting
-- Performance tracking (win/loss/draw stats per deck)
-- XMage integration for online play (in development)
-
-## Current Development
-Building an XMage bridge to enable playing Magic directly from TCG Lightning. Blog posts document the progress from terminal prototype to full UI integration.
+- Offline Scryfall card search with the full syntax, results while you type, preferred art per card
+- Deck editor with resizable panels, decks as tabs, subversions, notes and format validation
+- EDHREC synergies and Commander Spellbook combos next to the deck
+- Collection import from ManaBox CSV, watched files re-import on change, compare a deck with your collection
+- Optional account: decks, notes, collections and shortcuts sync between devices, friends can see each other's collections
+- Import: Archidekt CSV, Cockatrice, MTGO, plain text (Moxfield and Arena exports)
+- Export: Arena, Archidekt CSV, Cockatrice, plain text
+- Updates itself on Windows, macOS and Linux
 
 ## Blog
 - XMage Integration Progress: https://tcg-lightning.com/blog/xmage-proxy-2
