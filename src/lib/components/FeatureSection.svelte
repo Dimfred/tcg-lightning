@@ -42,6 +42,7 @@
     <Lightbox
       src={asset(`/screenshots/${shot.name}.webp`)}
       srcSm={asset(`/screenshots/${shot.name}-sm.webp`)}
+      srcMd={asset(`/screenshots/${shot.name}-md.webp`)}
       alt={shot.alt}
       width={shot.width}
       height={shot.height}

@@ -29,8 +29,8 @@
       <img
         src={asset("/logo_small.webp")}
         alt=""
-        width="448"
-        height="234"
+        width="168"
+        height="88"
         class="h-7 w-auto"
       />
     </a>

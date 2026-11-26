@@ -58,8 +58,8 @@
       <img
         src={asset("/screenshots/hero-search.webp")}
         srcset="{asset('/screenshots/hero-search-sm.webp')} 768w, {asset(
-          '/screenshots/hero-search.webp',
-        )} 2880w"
+          '/screenshots/hero-search-md.webp',
+        )} 1600w, {asset('/screenshots/hero-search.webp')} 2880w"
         sizes="(min-width: 1200px) 1136px, (min-width: 768px) 100vw, 220vw"
         alt="TCG Lightning search results for red and green commanders with power 5 or more"
         width="2880"

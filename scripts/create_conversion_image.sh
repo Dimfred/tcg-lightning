@@ -20,6 +20,7 @@ DEST_DIR="$PROJECT_ROOT/static"
 MAX_SIZE_KB=200
 DESKTOP_WIDTH=1920
 MOBILE_WIDTH=768
+MEDIUM_WIDTH=1600
 
 # Convert a single image to WebP with a target max file size
 # Usage: convert_image <src_path> <dest_path> <quality> [max_width]
@@ -71,12 +72,16 @@ convert_screenshots() {
         local name="${basename%.*}"
         local dest="$dest_dir/${name}.webp"
         local dest_sm="$dest_dir/${name}-sm.webp"
+        local dest_md="$dest_dir/${name}-md.webp"
 
         # Full size
         convert_image "$img" "$dest" 80
 
         # Mobile variant (640w)
         convert_image "$img" "$dest_sm" 80 "$MOBILE_WIDTH"
+
+        # Medium variant (1600w)
+        convert_image "$img" "$dest_md" 80 "$MEDIUM_WIDTH"
     done
 
     if [ "$found" = false ]; then
@@ -183,6 +188,7 @@ convert_logo() {
 
     convert_image "$src" "$DEST_DIR/logo_full.webp" 95
     convert_image "$src" "$DEST_DIR/logo_full-sm.webp" 85 480
+    convert_image "$SRC_DIR/logo_small.png" "$DEST_DIR/logo_small.webp" 90 168
 }
 
 echo "=== Screenshots ==="

@@ -1,7 +1,12 @@
 import type { Handle } from "@sveltejs/kit";
 
 export const handle: Handle = async ({ event, resolve }) => {
-  const response = await resolve(event);
+  const response = await resolve(event, {
+    preload: ({ type, path }) =>
+      type === "js" ||
+      type === "css" ||
+      (type === "font" && /\/inter-latin-.*\.woff2$/.test(path)),
+  });
 
   const path = event.url.pathname;
   const isImmutable =

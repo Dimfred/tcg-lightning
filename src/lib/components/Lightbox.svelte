@@ -4,6 +4,7 @@
   let {
     src,
     srcSm = "",
+    srcMd = "",
     alt,
     class: className = "",
     width,
@@ -14,6 +15,7 @@
   }: {
     src: string;
     srcSm?: string;
+    srcMd?: string;
     alt: string;
     class?: string;
     width?: number;
@@ -40,7 +42,9 @@
 >
   <img
     {src}
-    srcset={srcSm ? `${srcSm} 768w, ${src} ${width ?? 1280}w` : undefined}
+    srcset={srcSm
+      ? `${srcSm} 768w, ${srcMd ? `${srcMd} 1600w, ` : ""}${src} ${width ?? 1280}w`
+      : undefined}
     sizes={srcSm ? sizes : undefined}
     {alt}
     {width}
