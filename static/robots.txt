@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /premium/
 Disallow: /oauth-complete/
 
 # AI Search Crawlers — explicitly allowed
