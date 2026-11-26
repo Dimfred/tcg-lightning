@@ -1,6 +1,6 @@
 <script lang="ts">
   import Hero from "$lib/components/Hero.svelte";
-  import AboutSection from "$lib/components/AboutSection.svelte";
+  import Features from "$lib/components/Features.svelte";
   import DownloadSection from "$lib/components/DownloadSection.svelte";
 
   let { data } = $props();
@@ -57,7 +57,7 @@
 </svelte:head>
 
 <Hero mobile={data.platform === "mobile"} />
-<AboutSection />
+<Features />
 
 <DownloadSection
   version={data.version}

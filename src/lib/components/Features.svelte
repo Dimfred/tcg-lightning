@@ -1,0 +1,50 @@
+<script lang="ts">
+  import FeatureSection from "./FeatureSection.svelte";
+</script>
+
+<div id="features" class="border-t border-line">
+  <FeatureSection
+    id="features-search"
+    heading="Card search"
+    text={[
+      "The full Scryfall syntax, running on your machine. Results update while you type, also offline.",
+      "Hover a card to see it large, and set the art you prefer for each card.",
+    ]}
+    shot={{
+      name: "deck-editor",
+      alt: "Searching for cheap mana artifacts next to a commander deck, with a large card preview on hover",
+      width: 2330,
+      height: 1800,
+      frameClass: "md:aspect-[6/5]",
+      imgClass: "md:w-[156%]",
+    }}
+  />
+  <FeatureSection
+    id="features-deck-editor"
+    heading="Deck editor"
+    text={[
+      "Drag and resize the panels, keep decks open as tabs, add subversions and notes. Every deck is checked against its format.",
+      "EDHREC synergies and Commander Spellbook combos sit right next to the deck you are building.",
+    ]}
+    shot={{
+      name: "edhrec",
+      alt: "Deck editor with EDHREC card suggestions for the commander next to the deck list",
+      width: 2330,
+      height: 1800,
+    }}
+  />
+  <FeatureSection
+    id="features-collection"
+    heading="Collection"
+    text={[
+      "Import your ManaBox CSV export. Watched files are imported again whenever they change.",
+      "Compare a deck with your collection to see which cards you own and which are missing.",
+    ]}
+    shot={{
+      name: "collection-compare",
+      alt: "Collection compared with a commander deck, owned cards highlighted and missing ones greyed out",
+      width: 2880,
+      height: 1800,
+    }}
+  />
+</div>

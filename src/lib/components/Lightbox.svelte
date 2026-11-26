@@ -9,6 +9,8 @@
     width,
     height,
     eager = false,
+    sizes = "(max-width: 768px) 100vw, 1280px",
+    imgClass = "w-full rounded-lg border border-border",
   }: {
     src: string;
     srcSm?: string;
@@ -17,6 +19,8 @@
     width?: number;
     height?: number;
     eager?: boolean;
+    sizes?: string;
+    imgClass?: string;
   } = $props();
 
   let open = $state(false);
@@ -36,12 +40,12 @@
 >
   <img
     {src}
-    srcset={srcSm ? `${srcSm} 768w, ${src} 1280w` : undefined}
-    sizes={srcSm ? "(max-width: 768px) 100vw, 1280px" : undefined}
+    srcset={srcSm ? `${srcSm} 768w, ${src} ${width ?? 1280}w` : undefined}
+    sizes={srcSm ? sizes : undefined}
     {alt}
     {width}
     {height}
-    class="w-full rounded-lg border border-border"
+    class={imgClass}
     loading={eager ? "eager" : "lazy"}
     fetchpriority={eager ? "high" : undefined}
   />
