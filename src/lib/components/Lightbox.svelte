@@ -68,7 +68,7 @@
         {alt}
         {width}
         {height}
-        class="max-h-[90vh] max-w-[90vw] object-contain"
+        class="h-auto max-h-[90vh] w-auto max-w-[90vw]"
       />
     </Dialog.Content>
   </Dialog.Portal>
