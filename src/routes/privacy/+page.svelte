@@ -26,29 +26,26 @@
   {@html '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tcg-lightning.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://tcg-lightning.com/privacy"}]}</script>'}
 </svelte:head>
 
-<div class="container mx-auto px-4 py-16 max-w-3xl">
-  <h1 class="text-4xl font-bold mb-8">Privacy Policy</h1>
-  <p class="text-sm text-muted-foreground mb-8">
-    Last updated: November 26, 2026
-  </p>
+<article id="privacy" class="mx-auto max-w-[46rem] px-4 py-16 md:py-24">
+  <h1 class="display text-h2 text-bone md:text-h1">Privacy Policy</h1>
+  <p class="mt-4 text-small text-mist">Last updated: November 26, 2026</p>
 
-  <div class="space-y-8 text-muted-foreground leading-relaxed">
+  <div class="article-body mt-12">
     <section>
-      <h2 class="text-xl font-semibold text-foreground mb-3">Analytics</h2>
+      <h2>Analytics</h2>
       <p>This website uses no analytics, tracking or cookies.</p>
     </section>
 
     <section>
-      <h2 class="text-xl font-semibold text-foreground mb-3">Contact</h2>
+      <h2>Contact</h2>
       <p>
         If you have questions about this privacy policy, reach out on
         <a
           href="https://discord.gg/vGpqEcxzRG"
           target="_blank"
-          rel="noopener noreferrer"
-          class="text-brand hover:underline">Discord</a
+          rel="noopener noreferrer">Discord</a
         >.
       </p>
     </section>
   </div>
-</div>
+</article>
