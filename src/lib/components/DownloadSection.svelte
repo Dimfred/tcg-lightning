@@ -33,10 +33,7 @@
   <div class="max-w-[68ch]">
     <h2 class="display text-h3 text-bone md:text-h2">Download</h2>
     {#if latestRelease}
-      <p class="mt-4 text-mist">
-        Version {version}, free for Windows, macOS and Linux. After the install
-        the app updates itself.
-      </p>
+      <p class="mt-4 text-mist">Version {version}</p>
     {/if}
   </div>
 
