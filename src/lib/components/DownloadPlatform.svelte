@@ -33,9 +33,6 @@
   <div class="flex items-center gap-3 self-start md:h-12">
     <Icon class="size-6 text-bone" />
     <span class="text-lead text-bone">{download.name}</span>
-    {#if download.detected}
-      <span class="whitespace-nowrap text-small text-mist">Your system</span>
-    {/if}
   </div>
 
   <div>
