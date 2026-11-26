@@ -10,7 +10,6 @@
   >
     <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2">
       <a href={resolve("/blog")} class="hover:text-bone">Blog</a>
-      <a href={resolve("/wiki")} class="hover:text-bone">Wiki</a>
       <a
         href="https://github.com/dimfred/tcg-lightning"
         target="_blank"

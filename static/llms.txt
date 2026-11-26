@@ -8,7 +8,6 @@ TCG Lightning is a desktop app for building Magic: The Gathering decks. Card sea
 ## Key Pages
 - Homepage: https://tcg-lightning.com/
 - Download: https://tcg-lightning.com/#download
-- Wiki: https://tcg-lightning.com/wiki
 - Blog: https://tcg-lightning.com/blog
 - Releases: https://github.com/dimfred/tcg-lightning/releases
 
