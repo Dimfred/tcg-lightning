@@ -1,6 +1,5 @@
 <script lang="ts">
   import { asset } from "$app/paths";
-  import type { Snippet } from "svelte";
   import Lightbox from "./Lightbox.svelte";
 
   type Shot = {
@@ -17,13 +16,11 @@
     heading,
     points = [],
     shot,
-    children,
   }: {
     id: string;
     heading: string;
     points?: string[];
     shot?: Shot;
-    children?: Snippet;
   } = $props();
 </script>
 
@@ -55,7 +52,5 @@
         'md:aspect-auto'}"
       imgClass="h-auto w-[200%] max-w-none {shot.imgClass ?? 'md:w-full'}"
     />
-  {:else}
-    {@render children?.()}
   {/if}
 </section>

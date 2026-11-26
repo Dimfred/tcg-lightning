@@ -1,28 +1,12 @@
 <script lang="ts">
   import FeatureSection from "./FeatureSection.svelte";
-
-  const FORMATS = [
-    {
-      label: "Import",
-      names: [
-        "Archidekt CSV",
-        "Cockatrice",
-        "MTGO",
-        "Plain text, also Moxfield and Arena exports",
-      ],
-    },
-    {
-      label: "Export",
-      names: ["Arena", "Archidekt CSV", "Cockatrice", "Plain text"],
-    },
-  ];
 </script>
 
 <div id="features" class="border-t border-line">
   <FeatureSection
     id="features-search"
     heading="Card search"
-    points={["Search with the full Scryfall syntax", "Works offline"]}
+    points={["Search with Scryfall syntax", "Works offline"]}
     shot={{
       name: "deck-editor",
       alt: "Searching for cheap mana artifacts next to a commander deck, with a large card preview on hover",
@@ -68,20 +52,4 @@
     heading="Proxy printing"
     points={["Print your decks as proxies (coming soon)"]}
   />
-  <FeatureSection id="features-import-export" heading="Import and export">
-    <div class="grid grid-cols-2 gap-6 md:gap-8 md:pt-2">
-      {#each FORMATS as format (format.label)}
-        <div>
-          <h3 class="text-mist">{format.label}</h3>
-          <ul class="mt-3 border-t border-line">
-            {#each format.names as name (name)}
-              <li class="border-b border-line py-3 text-bone md:text-lead">
-                {name}
-              </li>
-            {/each}
-          </ul>
-        </div>
-      {/each}
-    </div>
-  </FeatureSection>
 </div>
