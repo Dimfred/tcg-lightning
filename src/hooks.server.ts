@@ -32,7 +32,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   );
   response.headers.set(
     "Content-Security-Policy",
-    "default-src 'self'; script-src 'self' 'unsafe-inline' plausible.tcg-lightning.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' plausible.tcg-lightning.com; font-src 'self'; frame-ancestors 'self';",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'self';",
   );
 
   return response;

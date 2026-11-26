@@ -2,14 +2,14 @@
   <title>Privacy Policy - TCG Lightning</title>
   <meta
     name="description"
-    content="Privacy policy for TCG Lightning. We respect your privacy and use only anonymous, cookieless analytics."
+    content="Privacy policy for TCG Lightning. This website uses no analytics, tracking or cookies."
   />
   <link rel="canonical" href="https://tcg-lightning.com/privacy" />
 
   <meta property="og:title" content="Privacy Policy - TCG Lightning" />
   <meta
     property="og:description"
-    content="Privacy policy for TCG Lightning. We respect your privacy and use only anonymous, cookieless analytics."
+    content="Privacy policy for TCG Lightning. This website uses no analytics, tracking or cookies."
   />
   <meta property="og:image" content="https://tcg-lightning.com/logo_og.webp" />
   <meta property="og:url" content="https://tcg-lightning.com/privacy" />
@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="Privacy Policy - TCG Lightning" />
   <meta
     name="twitter:description"
-    content="Privacy policy for TCG Lightning. We respect your privacy and use only anonymous, cookieless analytics."
+    content="Privacy policy for TCG Lightning. This website uses no analytics, tracking or cookies."
   />
   <meta name="twitter:image" content="https://tcg-lightning.com/logo_og.webp" />
 
@@ -28,33 +28,14 @@
 
 <div class="container mx-auto px-4 py-16 max-w-3xl">
   <h1 class="text-4xl font-bold mb-8">Privacy Policy</h1>
-  <p class="text-sm text-muted-foreground mb-8">Last updated: March 23, 2026</p>
+  <p class="text-sm text-muted-foreground mb-8">
+    Last updated: November 26, 2026
+  </p>
 
   <div class="space-y-8 text-muted-foreground leading-relaxed">
     <section>
       <h2 class="text-xl font-semibold text-foreground mb-3">Analytics</h2>
-      <p>
-        We use <a
-          href="https://plausible.io"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-brand hover:underline">Plausible Analytics</a
-        >
-        to understand how visitors use this website. Plausible is a privacy-friendly
-        analytics tool that:
-      </p>
-      <ul class="list-disc list-inside mt-3 space-y-1">
-        <li>Does not use cookies</li>
-        <li>Does not collect personal data</li>
-        <li>Does not track visitors across websites</li>
-        <li>Does not store any persistent identifiers</li>
-      </ul>
-      <p class="mt-3">
-        All data is aggregated and anonymous. We collect page views, referrer
-        sources, country, device type, and browser &mdash; none of which can be
-        used to identify individual visitors.
-      </p>
-      <p class="mt-3">No data is shared with third parties.</p>
+      <p>This website uses no analytics, tracking or cookies.</p>
     </section>
 
     <section>

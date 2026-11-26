@@ -1,5 +1,6 @@
 import type { PageServerLoad } from "./$types";
 import type { GitHubRelease } from "$lib/github-api";
+import { releaseChannel } from "$lib/server/release-channel";
 
 type CachedData = {
   releases: GitHubRelease[];
@@ -30,7 +31,7 @@ async function fetchReleases(): Promise<{
   }
 
   try {
-    const response = await fetch(`${GITHUB_API_URL}?per_page=10`, {
+    const response = await fetch(`${GITHUB_API_URL}?per_page=30`, {
       headers: {
         Accept: "application/vnd.github.v3+json",
         "User-Agent": "tcg-lightning-website",
@@ -42,7 +43,10 @@ async function fetchReleases(): Promise<{
     }
 
     const allReleases = (await response.json()) as GitHubRelease[];
-    const releases = allReleases.filter((release) => !release.prerelease);
+    const staging = releaseChannel === "staging";
+    const releases = allReleases.filter(
+      (release) => release.prerelease === staging,
+    );
 
     const latestVersion =
       releases.length > 0 ? parseVersion(releases[0].tag_name) : "latest";
@@ -75,5 +79,5 @@ async function fetchReleases(): Promise<{
 
 export const load: PageServerLoad = async () => {
   const { releases, latestVersion } = await fetchReleases();
-  return { version: latestVersion, releases };
+  return { version: latestVersion, releases, channel: releaseChannel };
 };

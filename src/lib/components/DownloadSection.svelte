@@ -11,15 +11,21 @@
     Laptop,
   } from "lucide-svelte";
   import { reveal } from "$lib/reveal";
-  import type { GitHubRelease } from "$lib/github-api";
+  import {
+    findAssetUrl,
+    type GitHubRelease,
+    type ReleaseChannel,
+  } from "$lib/github-api";
   import { marked } from "marked";
 
   type Props = {
     version: string;
     releases: GitHubRelease[];
+    channel: ReleaseChannel;
   };
 
-  let { version, releases }: Props = $props();
+  let { version, releases, channel }: Props = $props();
+  let staging = $derived(channel === "staging");
 
   // Parse version from tag (remove 'v' prefix)
   function parseVersion(tagName: string): string {
@@ -35,33 +41,13 @@
     return html;
   }
 
-  declare const plausible: (
-    event: string,
-    options?: { props: Record<string, string> },
-  ) => void;
-
-  function trackDownload(platform: string) {
-    plausible("Download", { props: { platform } });
-  }
-
-  const baseUrl = "https://github.com/dimfred/tcg-lightning/releases/download";
-
   let latestRelease = $derived(releases?.[0]);
   let releaseNotesHtml = $derived(renderMarkdown(latestRelease?.body));
 
-  let tag = $derived(latestRelease?.tag_name ?? `v${version}`);
-  let windowsUrl = $derived(
-    `${baseUrl}/${tag}/windows-tcg-lightning_${version}_x64-setup.exe`,
-  );
-  let macosUrl = $derived(
-    `${baseUrl}/${tag}/macos-tcg-lightning_${version}_aarch64.dmg`,
-  );
-  let linuxDebUrl = $derived(
-    `${baseUrl}/${tag}/linux-tcg-lightning_${version}_amd64.deb`,
-  );
-  let linuxRpmUrl = $derived(
-    `${baseUrl}/${tag}/linux-tcg-lightning_${version}.x86_64.rpm`,
-  );
+  let windowsUrl = $derived(findAssetUrl(latestRelease, /-setup\.exe$/));
+  let macosUrl = $derived(findAssetUrl(latestRelease, /\.dmg$/));
+  let linuxDebUrl = $derived(findAssetUrl(latestRelease, /\.deb$/));
+  let linuxRpmUrl = $derived(findAssetUrl(latestRelease, /\.rpm$/));
 </script>
 
 <section id="download" class="py-16 md:py-24">
@@ -119,7 +105,6 @@
                 class="w-full bg-brand text-brand-foreground hover:bg-brand/90"
                 size="lg"
                 href={windowsUrl}
-                onclick={() => trackDownload("Windows")}
               >
                 <Download class="size-4" />
                 Download .exe
@@ -128,9 +113,8 @@
                 class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-80 p-3 bg-popover border rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10"
               >
                 <p class="text-xs text-muted-foreground mb-2">
-                  <strong>Unsigned installer:</strong> Windows code signing is expensive
-                  - too expensive right now. Windows SmartScreen may show a warning
-                  for unsigned apps.
+                  <strong>Unsigned installer:</strong> Windows SmartScreen may show
+                  a warning for unsigned apps.
                 </p>
                 <p class="text-xs text-muted-foreground">
                   Click "More info" then "Run anyway" to proceed with the
@@ -160,42 +144,46 @@
                 class="w-full bg-brand text-brand-foreground hover:bg-brand/90"
                 size="lg"
                 href={macosUrl}
-                onclick={() => trackDownload("macOS")}
               >
                 <Download class="size-4" />
                 Download .dmg
               </Button>
-              <div
-                class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-80 p-3 bg-popover border rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10"
-              >
-                <p class="text-xs text-muted-foreground mb-2">
-                  <strong>Unsigned binary:</strong> Apple code signing costs $99/year
-                  - too expensive right now. macOS adds a quarantine attribute to
-                  unsigned apps. To remove it:
-                </p>
-                <p class="text-xs text-muted-foreground mb-1">
-                  1. Press <kbd class="px-1 py-0.5 bg-muted rounded text-[10px]"
-                    >Cmd</kbd
-                  >
-                  +
-                  <kbd class="px-1 py-0.5 bg-muted rounded text-[10px]"
-                    >Space</kbd
-                  >, type "Terminal", press Enter
-                </p>
-                <p class="text-xs text-muted-foreground mb-1">
-                  2. Paste this command and press Enter:
-                </p>
-                <code class="block text-xs bg-muted p-2 rounded mb-2"
-                  >xattr -c ~/Downloads/macos-tcg-lightning*.dmg</code
+              {#if !staging}
+                <div
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-80 p-3 bg-popover border rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10"
                 >
-                <p class="text-xs text-muted-foreground">
-                  3. Open the .dmg and drag the app to Applications
-                </p>
+                  <p class="text-xs text-muted-foreground mb-2">
+                    <strong>Unsigned binary:</strong> macOS adds a quarantine attribute
+                    to unsigned apps. To remove it:
+                  </p>
+                  <p class="text-xs text-muted-foreground mb-1">
+                    1. Press <kbd
+                      class="px-1 py-0.5 bg-muted rounded text-[10px]">Cmd</kbd
+                    >
+                    +
+                    <kbd class="px-1 py-0.5 bg-muted rounded text-[10px]"
+                      >Space</kbd
+                    >, type "Terminal", press Enter
+                  </p>
+                  <p class="text-xs text-muted-foreground mb-1">
+                    2. Paste this command and press Enter:
+                  </p>
+                  <code class="block text-xs bg-muted p-2 rounded mb-2"
+                    >xattr -c ~/Downloads/macos-tcg-lightning*.dmg</code
+                  >
+                  <p class="text-xs text-muted-foreground">
+                    3. Open the .dmg and drag the app to Applications
+                  </p>
+                </div>
+              {/if}
+            </div>
+            {#if !staging}
+              <div
+                class="p-3 bg-muted rounded-md font-mono text-sm text-center"
+              >
+                brew install Dimfred/tap/tcg-lightning
               </div>
-            </div>
-            <div class="p-3 bg-muted rounded-md font-mono text-sm text-center">
-              brew install Dimfred/tap/tcg-lightning
-            </div>
+            {/if}
           </Card.Content>
         </Card.Root>
       </div>
@@ -217,23 +205,23 @@
               class="w-full bg-brand text-brand-foreground hover:bg-brand/90"
               size="lg"
               href={linuxDebUrl}
-              onclick={() => trackDownload("Linux-deb")}
             >
               <Download class="size-4" />
               Download .deb
             </Button>
-            <Button
-              class="w-full"
-              variant="outline"
-              href={linuxRpmUrl}
-              onclick={() => trackDownload("Linux-rpm")}
-            >
-              <Download class="size-4" />
-              Download .rpm
-            </Button>
-            <div class="p-3 bg-muted rounded-md font-mono text-sm text-center">
-              paru -Sy tcg-lightning-bin
-            </div>
+            {#if linuxRpmUrl}
+              <Button class="w-full" variant="outline" href={linuxRpmUrl}>
+                <Download class="size-4" />
+                Download .rpm
+              </Button>
+            {/if}
+            {#if !staging}
+              <div
+                class="p-3 bg-muted rounded-md font-mono text-sm text-center"
+              >
+                paru -Sy tcg-lightning-bin
+              </div>
+            {/if}
           </Card.Content>
         </Card.Root>
       </div>

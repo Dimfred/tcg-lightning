@@ -210,7 +210,9 @@
             <li>
               In TCG Lightning: Settings → LLM Providers → Add to DeepSeek
             </li>
-            <li>Paste your API key and use model: <code>DeepSeek V4 Flash</code></li>
+            <li>
+              Paste your API key and use model: <code>DeepSeek V4 Flash</code>
+            </li>
           </ol>
 
           <h4 class="text-lg font-medium mt-8 mb-2">OpenRouter</h4>
