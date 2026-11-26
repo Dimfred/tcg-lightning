@@ -5,16 +5,19 @@
     <tr>
       <td class="text-bone">macOS</td>
       <td>
-        <code>~/Library/Application Support/com.tcglightning.desktop</code>
+        <code
+          >~/Library/<wbr />Application Support/<wbr
+          />com.tcglightning.desktop</code
+        >
       </td>
     </tr>
     <tr>
       <td class="text-bone">Windows</td>
-      <td><code>%APPDATA%\com.tcglightning.desktop</code></td>
+      <td><code>%APPDATA%\<wbr />com.tcglightning.desktop</code></td>
     </tr>
     <tr>
       <td class="text-bone">Linux</td>
-      <td><code>~/.config/com.tcglightning.desktop</code></td>
+      <td><code>~/.config/<wbr />com.tcglightning.desktop</code></td>
     </tr>
   </tbody>
 </table>
