@@ -1,6 +1,6 @@
 .ONESHELL:
 SHELL := /bin/bash
-.PHONY: all help dev build preview svelte-check check docker docker-build docker-push releases
+.PHONY: all help dev-staging dev-production build preview svelte-check check docker docker-build docker-push releases
 
 all: help
 
@@ -9,8 +9,11 @@ all: help
 init: ## install dependencies
 	bun install
 
-dev: ## run the development server
-	bun run dev --host 0.0.0.0
+dev-staging: ## run the development server with the staging releases
+	RELEASE_CHANNEL=staging bun run dev --host 0.0.0.0
+
+dev-production: ## run the development server with the production releases
+	RELEASE_CHANNEL=production bun run dev --host 0.0.0.0
 
 build: ## build the Svelte project for production
 	NODE_ENV=production bun run build
