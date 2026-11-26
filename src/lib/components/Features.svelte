@@ -64,10 +64,11 @@
     }}
   />
   <FeatureSection
-    id="features-import-export"
-    heading="Import and export"
-    points={["Keeps the exact printings"]}
-  >
+    id="features-proxy-printing"
+    heading="Proxy printing"
+    points={["Print your decks as proxies (coming soon)"]}
+  />
+  <FeatureSection id="features-import-export" heading="Import and export">
     <div class="grid grid-cols-2 gap-6 md:gap-8 md:pt-2">
       {#each FORMATS as format (format.label)}
         <div>
