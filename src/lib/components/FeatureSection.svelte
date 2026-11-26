@@ -15,13 +15,13 @@
   let {
     id,
     heading,
-    text,
+    points,
     shot,
     children,
   }: {
     id: string;
     heading: string;
-    text: string[];
+    points: string[];
     shot?: Shot;
     children?: Snippet;
   } = $props();
@@ -33,9 +33,11 @@
 >
   <div class="max-w-[68ch]">
     <h2 class="display text-h3 text-bone md:text-h2">{heading}</h2>
-    {#each text as paragraph (paragraph)}
-      <p class="mt-4 text-mist">{paragraph}</p>
-    {/each}
+    <ul class="mt-4 list-disc space-y-1 pl-5 text-mist marker:text-line">
+      {#each points as point (point)}
+        <li>{point}</li>
+      {/each}
+    </ul>
   </div>
 
   {#if shot}

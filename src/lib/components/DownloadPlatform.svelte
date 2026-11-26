@@ -44,22 +44,31 @@
         Not available in this release yet
       </p>
     {:else}
-      <div class="flex flex-wrap gap-3">
+      <div class="group relative grid gap-3 sm:grid-cols-2">
         {#each download.installers as installer (installer.url)}
           <a
             href={installer.url}
+            aria-describedby={HINTS[download.os]
+              ? `download-${download.os}-hint`
+              : undefined}
             class={installer.primary
-              ? "cta"
-              : "inline-flex h-12 items-center gap-2 rounded-md border border-line px-5 text-bone hover:bg-ink"}
+              ? "cta justify-center"
+              : "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line px-5 text-bone hover:bg-ink"}
           >
             <Download class="size-5" aria-hidden="true" />
             {installer.label}
           </a>
         {/each}
+        {#if HINTS[download.os]}
+          <p
+            id="download-{download.os}-hint"
+            role="tooltip"
+            class="invisible absolute bottom-full left-0 z-10 mb-2 max-w-80 rounded-md border border-line bg-ink p-3 text-small text-mist opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+          >
+            {HINTS[download.os]}
+          </p>
+        {/if}
       </div>
-      {#if HINTS[download.os]}
-        <p class="mt-3 text-small text-mist">{HINTS[download.os]}</p>
-      {/if}
       {#if !staging && PACKAGE_MANAGERS[download.os]}
         <code class="mt-3 block font-mono text-small text-mist"
           >{PACKAGE_MANAGERS[download.os]}</code
