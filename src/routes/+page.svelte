@@ -95,7 +95,7 @@
   })}</script>`}
 </svelte:head>
 
-<Hero download={data.heroDownload} />
+<Hero />
 <AboutSection />
 
 <section id="faq" class="py-16 md:py-24 border-t border-border">

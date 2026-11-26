@@ -1,11 +1,8 @@
 <script lang="ts">
   import { asset } from "$app/paths";
   import { Download, Search } from "lucide-svelte";
-  import type { PlatformDownload } from "$lib/platform.utils";
 
   const QUERY = "is:commander id<=rg pow>=5";
-
-  let { download }: { download: PlatformDownload | null } = $props();
 </script>
 
 <section id="hero" class="overflow-hidden" style:--chars={QUERY.length}>
@@ -41,26 +38,10 @@
       >
     </div>
 
-    <div
-      class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3"
-    >
-      {#if download}
-        <a href={download.url} class="cta">
-          <Download class="size-5" aria-hidden="true" />
-          {download.label}
-        </a>
-        <a
-          href="#download"
-          class="text-mist underline-offset-4 hover:text-bone hover:underline"
-          >All platforms</a
-        >
-      {:else}
-        <a href="#download" class="cta">
-          <Download class="size-5" aria-hidden="true" />
-          All downloads
-        </a>
-      {/if}
-    </div>
+    <a href="#download" class="cta mt-6">
+      <Download class="size-5" aria-hidden="true" />
+      Download
+    </a>
   </div>
 
   <div class="shot mx-auto mt-12 max-w-[1200px] px-4 md:mt-16 md:px-8">

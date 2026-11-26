@@ -87,6 +87,5 @@ export const load: PageServerLoad = async ({ request, setHeaders }) => {
     releases,
     channel: releaseChannel,
     platform,
-    heroDownload: platformUtils.download(platform, releases[0]),
   };
 };
