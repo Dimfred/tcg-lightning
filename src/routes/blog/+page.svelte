@@ -47,7 +47,7 @@
       width: 1920,
       height: 1043,
     },
-  ];
+  ] as const;
 </script>
 
 <svelte:head>

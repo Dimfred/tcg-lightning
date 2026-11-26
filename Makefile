@@ -1,6 +1,6 @@
 .ONESHELL:
 SHELL := /bin/bash
-.PHONY: all help dev build preview docker docker-build docker-push releases
+.PHONY: all help dev build preview svelte-check check docker docker-build docker-push releases
 
 all: help
 
@@ -17,6 +17,12 @@ build: ## build the Svelte project for production
 
 preview: build
 	bun run preview
+
+svelte-check: ## type check svelte + ts
+	bunx svelte-kit sync
+	bunx svelte-check --tsconfig ./tsconfig.json --fail-on-warnings
+
+check: svelte-check build ## svelte-check + production build, run before every commit
 
 create-images: ## create images
 	scripts/create_conversion_image.sh
