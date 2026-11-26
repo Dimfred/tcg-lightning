@@ -27,6 +27,7 @@ FROM oven/bun:1.4.3-distroless@sha256:1aaa515018b0b37d95dbdebd55d1b7f37ad258a628
 
 COPY --chown=1000:1000 --from=builder /app/build /app/build
 COPY --chown=1000:1000 --from=builder /app/package.json /app/package.json
+COPY --chown=1000:1000 server.js /app/server.js
 COPY --chown=1000:1000 --from=builder /prod/node_modules /app/node_modules
 WORKDIR /app
 ENV NODE_ENV=production
@@ -35,4 +36,4 @@ USER 1000:1000
 ENV PORT=3000
 EXPOSE 3000
 
-CMD ["build/index.js"]
+CMD ["server.js"]

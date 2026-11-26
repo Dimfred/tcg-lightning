@@ -25,10 +25,10 @@
     aria-label="Main"
     class="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 md:px-8"
   >
-    <a href={resolve("/")} class="-m-1 p-1" aria-label="TCG Lightning home">
+    <a href={resolve("/")} class="-m-1 p-1">
       <img
         src={asset("/logo_small.webp")}
-        alt=""
+        alt="TCG Lightning home"
         width="168"
         height="88"
         class="h-7 w-auto"

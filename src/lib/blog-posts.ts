@@ -48,7 +48,7 @@ const POSTS: BlogPost[] = [
     },
     hero: {
       image: "/blog-xmage-proxy-2/current-state-ui",
-      alt: "Two TCG Lightning windows side by side playing a game of Magic against each other via XMage, with cards on the stack and mana payment prompts",
+      alt: "Two TCG Lightning windows playing a game of Magic against each other through XMage",
       caption:
         "Playing against myself — two TCG Lightning clients connected to the same XMage server.",
       width: 1920,
