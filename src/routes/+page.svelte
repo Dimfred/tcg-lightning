@@ -56,7 +56,7 @@
   {@html '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tcg-lightning.com/"}]}</script>'}
 </svelte:head>
 
-<Hero />
+<Hero mobile={data.platform === "mobile"} />
 <AboutSection />
 
 <DownloadSection

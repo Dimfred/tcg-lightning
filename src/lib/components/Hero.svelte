@@ -1,8 +1,37 @@
 <script lang="ts">
   import { asset } from "$app/paths";
-  import { Download, Search } from "lucide-svelte";
+  import { page } from "$app/state";
+  import { Download, Search, Share } from "lucide-svelte";
 
   const QUERY = "is:commander id<=rg pow>=5";
+  const SHARE_LABELS = {
+    idle: "Send me the link",
+    copied: "Link copied",
+    failed: "Open tcg-lightning.com on your computer",
+  };
+
+  let { mobile }: { mobile: boolean } = $props();
+
+  let shareState = $state<keyof typeof SHARE_LABELS>("idle");
+
+  async function shareLink(): Promise<void> {
+    const url = page.url.origin;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "TCG Lightning", url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      shareState = "copied";
+    } catch {
+      shareState = "failed";
+    }
+  }
 </script>
 
 <section id="hero" class="overflow-hidden" style:--chars={QUERY.length}>
@@ -38,26 +67,37 @@
       >
     </div>
 
-    <a href="#download" class="cta mt-6">
-      <Download class="size-5" aria-hidden="true" />
-      Download
-    </a>
+    {#if mobile}
+      <button type="button" class="cta mt-6" onclick={shareLink}>
+        <Share class="size-5" aria-hidden="true" />
+        <span aria-live="polite">{SHARE_LABELS[shareState]}</span>
+      </button>
+    {:else}
+      <a href="#download" class="cta mt-6">
+        <Download class="size-5" aria-hidden="true" />
+        Download
+      </a>
+    {/if}
   </div>
 
   <div class="shot mx-auto mt-12 max-w-[1200px] px-4 md:mt-16 md:px-8">
-    <img
-      src={asset("/screenshots/hero-search.webp")}
-      srcset="{asset('/screenshots/hero-search-sm.webp')} 768w, {asset(
-        '/screenshots/hero-search.webp',
-      )} 2880w"
-      sizes="(min-width: 1200px) 1136px, 100vw"
-      alt="TCG Lightning search results for red and green commanders with power 5 or more"
-      width="2880"
-      height="1800"
-      loading="eager"
-      fetchpriority="high"
-      class="h-auto w-full rounded-lg border border-line"
-    />
+    <div
+      class="aspect-[4/3] overflow-hidden rounded-lg border border-line md:aspect-auto"
+    >
+      <img
+        src={asset("/screenshots/hero-search.webp")}
+        srcset="{asset('/screenshots/hero-search-sm.webp')} 768w, {asset(
+          '/screenshots/hero-search.webp',
+        )} 2880w"
+        sizes="(min-width: 1200px) 1136px, (min-width: 768px) 100vw, 220vw"
+        alt="TCG Lightning search results for red and green commanders with power 5 or more"
+        width="2880"
+        height="1800"
+        loading="eager"
+        fetchpriority="high"
+        class="h-auto w-[220%] max-w-none md:w-full"
+      />
+    </div>
   </div>
 </section>
 
