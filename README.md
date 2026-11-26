@@ -1,6 +1,6 @@
 # TCG Lightning
 
-![TCG Lightning](static/logo_full.png)
+![TCG Lightning](static-original/logo_full.png)
 
 A modern, lightning-fast deck building application for Magic: The Gathering.
 
