@@ -1,7 +1,6 @@
 <script lang="ts">
   import "../app.css";
-  import "@fontsource/inter/latin-400.css";
-  import "@fontsource/inter/latin-600.css";
+  import "@fontsource-variable/hanken-grotesk/wght.css";
   import "@fontsource-variable/archivo/wdth-italic.css";
   import Navigation from "$lib/components/Navigation.svelte";
   import SiteFooter from "$lib/components/SiteFooter.svelte";

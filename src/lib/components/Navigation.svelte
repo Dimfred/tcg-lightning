@@ -8,7 +8,6 @@
   const DISCORD_URL = "https://discord.gg/vGpqEcxzRG";
 
   const links = [
-    { label: "Features", href: resolve("/#features"), match: null },
     { label: "Download", href: resolve("/#download"), match: null },
     { label: "Blog", href: resolve("/blog"), match: "/blog" },
   ];

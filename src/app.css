@@ -5,11 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --ink: #16181d;
-  --slate: #20242c;
-  --line: #323844;
-  --bone: #e8e6e1;
-  --mist: #9aa1ad;
+  --ink: #111216;
+  --slate: #1a1c22;
+  --line: #2c2f38;
+  --bone: #eceae6;
+  --mist: #9da1ab;
   --logo: #ff171f;
 
   --radius: 0.375rem;
@@ -68,8 +68,8 @@
   --color-mist: var(--mist);
   --color-logo: var(--logo);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo Variable", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Hanken Grotesk Variable", ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-small: 0.875rem;
@@ -96,18 +96,52 @@
   letter-spacing: -0.01em;
 }
 
+@utility bolt {
+  &::before {
+    content: "";
+    display: inline-block;
+    margin-right: 0.75rem;
+    vertical-align: -0.05em;
+    width: 0.5rem;
+    height: 0.8em;
+    background: var(--logo);
+    transform: skewX(-18deg);
+  }
+}
+
+@utility cut-corner {
+  --cut: 1rem;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+
+  @media (width >= 48rem) {
+    --cut: 1.875rem;
+  }
+}
+
 @utility cta {
   display: inline-flex;
   height: 3rem;
   align-items: center;
   gap: 0.5rem;
-  border-radius: var(--radius);
-  background: var(--logo);
-  padding: 0 1.25rem;
-  font-weight: 600;
+  position: relative;
+  isolation: isolate;
+  padding: 0 1.75rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 112%;
   color: var(--ink);
 
-  &:hover {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--logo);
+    transform: skewX(-14deg);
+  }
+
+  &:is(a, button):hover::before {
     background: color-mix(in srgb, var(--logo) 88%, white);
   }
 }

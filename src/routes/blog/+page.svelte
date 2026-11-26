@@ -66,7 +66,7 @@
 </svelte:head>
 
 <div id="blog" class="mx-auto max-w-[1200px] px-4 py-16 md:px-8 md:py-24">
-  <h1 class="display text-h2 text-bone md:text-h1">Blog</h1>
+  <h1 class="display bolt text-h2 text-bone md:text-h1">Blog</h1>
   <p class="mt-4 text-mist">My journey of building a Magic ecosystem.</p>
 
   <ul class="mt-12 border-t border-line">
@@ -84,7 +84,7 @@
             )} 1280w"
             sizes="(min-width: 768px) 320px, 100vw"
             alt={post.title}
-            class="aspect-video w-full rounded-lg border border-line object-cover"
+            class="cut-corner aspect-video w-full border border-line object-cover"
             width={post.hero.width}
             height={post.hero.height}
             loading="lazy"

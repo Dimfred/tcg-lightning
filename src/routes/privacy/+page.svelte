@@ -27,7 +27,7 @@
 </svelte:head>
 
 <article id="privacy" class="mx-auto max-w-[46rem] px-4 py-16 md:py-24">
-  <h1 class="display text-h2 text-bone md:text-h1">Privacy Policy</h1>
+  <h1 class="display bolt text-h2 text-bone md:text-h1">Privacy Policy</h1>
   <p class="mt-4 text-small text-mist">Last updated: November 26, 2026</p>
 
   <div class="article-body mt-12">

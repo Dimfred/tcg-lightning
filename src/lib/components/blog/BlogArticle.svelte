@@ -97,7 +97,7 @@
       srcSm={asset(`${post.hero.image}-sm.webp`)}
       alt={post.hero.alt}
       class="block w-full"
-      imgClass="h-auto w-full rounded-lg border border-line"
+      imgClass="cut-corner h-auto w-full border border-line"
       width={post.hero.width}
       height={post.hero.height}
       sizes="(min-width: 768px) 736px, 100vw"

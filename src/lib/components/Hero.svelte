@@ -1,14 +1,11 @@
 <script lang="ts">
   import { asset } from "$app/paths";
-  import { Download, Search } from "lucide-svelte";
-  import ShareLinkButton from "./ShareLinkButton.svelte";
+  import { Download } from "lucide-svelte";
 
-  const QUERY = "is:commander id<=rg pow>=5";
-
-  let { mobile }: { mobile: boolean } = $props();
+  let { mobile = false }: { mobile?: boolean } = $props();
 </script>
 
-<section id="hero" class="overflow-hidden" style:--chars={QUERY.length}>
+<section id="hero" class="streak overflow-hidden">
   <div
     class="mx-auto flex max-w-[1200px] flex-col items-center px-4 pt-12 text-center md:px-8 md:pt-20"
   >
@@ -21,39 +18,33 @@
       alt="TCG Lightning"
       width="956"
       height="236"
-      class="h-16 w-auto md:h-24"
+      class="slant h-16 w-auto md:h-24"
+      style:--i={0}
     />
 
-    <h1 class="mt-8 max-w-2xl text-xl text-bone md:text-[1.6875rem]">
+    <h1
+      class="slant mt-8 max-w-2xl text-xl font-medium text-bone md:text-[1.6875rem]"
+      style:--i={1}
+    >
       A modern Magic: The Gathering deck building app for your desktop
     </h1>
-    <p class="mt-3 text-mist md:text-lead">
-      Free · works offline · Windows, macOS, Linux
-    </p>
-
-    <div
-      class="mt-10 flex h-14 w-full max-w-xl items-center gap-3 rounded-md border border-line bg-slate px-4 text-left font-mono text-bone md:text-lead"
-    >
-      <Search class="size-5 shrink-0 text-mist" aria-hidden="true" />
-      <span class="sr-only">Search: {QUERY}</span>
-      <span class="whitespace-nowrap" aria-hidden="true"
-        ><span class="typed">{QUERY}</span><span class="caret"></span></span
-      >
-    </div>
 
     {#if mobile}
-      <ShareLinkButton id="hero-share" class="mt-6" />
+      <p class="cta slant mt-10" style:--i={2}>Desktop app only (for now)</p>
     {:else}
-      <a href="#download" class="cta mt-6">
+      <a href="#download" class="cta slant mt-10" style:--i={2}>
         <Download class="size-5" aria-hidden="true" />
         Download
       </a>
     {/if}
   </div>
 
-  <div class="shot mx-auto mt-12 max-w-[1200px] px-4 md:mt-16 md:px-8">
+  <div
+    class="slant mx-auto mt-12 max-w-[1200px] px-4 md:mt-16 md:px-8"
+    style:--i={3}
+  >
     <div
-      class="aspect-[4/3] overflow-hidden rounded-lg border border-line md:aspect-auto"
+      class="cut-corner aspect-[4/3] overflow-hidden bg-line p-px md:aspect-auto"
     >
       <img
         src={asset("/screenshots/hero-search.webp")}
@@ -66,60 +57,41 @@
         height="1420"
         loading="eager"
         fetchpriority="high"
-        class="h-auto w-[220%] max-w-none md:w-full"
+        class="cut-corner h-auto w-[220%] max-w-none md:w-full"
       />
     </div>
   </div>
 </section>
 
 <style>
-  .typed {
-    display: inline-block;
-    overflow: hidden;
-    white-space: pre;
-    vertical-align: bottom;
-    width: calc(var(--chars) * 1ch);
+  .streak {
+    background: linear-gradient(
+        112deg,
+        transparent 36%,
+        rgb(255 23 31 / 0.15) 46%,
+        rgb(255 23 31 / 0.03) 54%,
+        transparent 62%
+      )
+      0 0 / 100% 34rem no-repeat;
   }
 
-  .caret {
-    display: inline-block;
-    width: 2px;
-    height: 1.25em;
-    margin-left: 1px;
-    background: var(--logo);
-    vertical-align: text-bottom;
+  @media (width >= 48rem) {
+    .streak {
+      background-size: 100% 47.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .typed {
-      animation: type calc(var(--chars) * 40ms) steps(var(--chars)) 300ms both;
-    }
-
-    .caret {
-      animation: blink 1s steps(1) infinite;
-    }
-
-    .shot {
-      animation: shot-in 450ms ease-out calc(var(--chars) * 40ms + 400ms) both;
+    .slant {
+      animation: slant-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 90ms + 80ms);
     }
   }
 
-  @keyframes type {
-    from {
-      width: 0;
-    }
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes shot-in {
+  @keyframes slant-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateX(-28px) skewX(-10deg);
     }
   }
 </style>
