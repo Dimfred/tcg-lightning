@@ -126,67 +126,20 @@
 </article>
 
 <style>
-  figcaption,
-  .article-body :global(figcaption) {
+  figcaption {
     margin-top: 0.5rem;
     font-size: var(--text-small);
     color: var(--mist);
   }
 
-  .article-lead :global(a),
-  .article-body :global(a) {
+  .article-lead :global(a) {
     color: var(--bone);
     text-decoration: underline;
     text-decoration-color: var(--line);
     text-underline-offset: 0.2em;
   }
 
-  .article-lead :global(a:hover),
-  .article-body :global(a:hover) {
+  .article-lead :global(a:hover) {
     text-decoration-color: var(--bone);
-  }
-
-  .article-body :global(section + section) {
-    margin-top: 3rem;
-  }
-
-  .article-body :global(h2) {
-    font-size: var(--text-lead);
-    font-weight: 600;
-    color: var(--bone);
-  }
-
-  .article-body :global(h3) {
-    margin-top: 2rem;
-    font-weight: 600;
-    color: var(--bone);
-  }
-
-  .article-body :global(p),
-  .article-body :global(ul) {
-    margin-top: 1rem;
-    color: var(--mist);
-  }
-
-  .article-body :global(ul) {
-    list-style: disc;
-    padding-left: 1.25rem;
-  }
-
-  .article-body :global(li + li) {
-    margin-top: 0.5rem;
-  }
-
-  .article-body :global(figure) {
-    margin: 2rem 0;
-  }
-
-  .article-body :global(code) {
-    border-radius: 0.25rem;
-    background: var(--slate);
-    padding: 0.1em 0.35em;
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    color: var(--bone);
   }
 </style>
