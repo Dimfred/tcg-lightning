@@ -65,11 +65,11 @@
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay
-          class="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+          class="fixed inset-0 z-50 bg-black/60 motion-safe:data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
         />
         <Dialog.Content
           id="nav-menu"
-          class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-line bg-ink px-4 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
+          class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-line bg-ink px-4 motion-safe:data-[state=open]:animate-in data-[state=open]:slide-in-from-right motion-safe:data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right"
         >
           <Dialog.Title class="sr-only">Menu</Dialog.Title>
           <div class="flex h-14 items-center justify-end">
