@@ -10,7 +10,6 @@
   const links = [
     { label: "Features", href: resolve("/#features"), match: null },
     { label: "Download", href: resolve("/#download"), match: null },
-    { label: "FAQ", href: resolve("/#faq"), match: null },
     { label: "Wiki", href: resolve("/wiki"), match: "/wiki" },
     { label: "Blog", href: resolve("/blog"), match: "/blog" },
   ];

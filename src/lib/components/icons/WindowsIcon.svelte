@@ -1,0 +1,9 @@
+<script lang="ts">
+  let { class: className = "size-4" }: { class?: string } = $props();
+</script>
+
+<svg class={className} viewBox="0 0 24 24" fill="currentColor">
+  <path
+    d="M0 0h11.377v11.372H0zm12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zm12.623 0H24V24H12.623z"
+  />
+</svg>

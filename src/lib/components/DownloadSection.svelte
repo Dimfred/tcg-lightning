@@ -2,20 +2,15 @@
   import * as Card from "$lib/components/ui/card";
   import { Button } from "$lib/components/ui/button";
   import { Badge } from "$lib/components/ui/badge";
-  import {
-    Download,
-    Monitor,
-    Server,
-    Apple,
-    ExternalLink,
-    Laptop,
-  } from "lucide-svelte";
+  import { Download, Server, ExternalLink, Laptop } from "lucide-svelte";
   import {
     findAssetUrl,
     type GitHubRelease,
     type ReleaseChannel,
   } from "$lib/github-api";
   import { marked } from "marked";
+  import AppleIcon from "$lib/components/icons/AppleIcon.svelte";
+  import WindowsIcon from "$lib/components/icons/WindowsIcon.svelte";
 
   type Props = {
     version: string;
@@ -93,7 +88,7 @@
         >
           <Card.Header class="text-center">
             <div class="flex justify-center mb-4">
-              <Monitor class="size-12 text-brand" />
+              <WindowsIcon class="size-12 text-brand" />
             </div>
             <Card.Title class="text-xl">Windows</Card.Title>
             <Badge variant="secondary">v{version}</Badge>
@@ -132,7 +127,7 @@
         >
           <Card.Header class="text-center">
             <div class="flex justify-center mb-4">
-              <Apple class="size-12 text-brand" />
+              <AppleIcon class="size-12 text-brand" />
             </div>
             <Card.Title class="text-xl">macOS</Card.Title>
             <Badge variant="secondary">v{version}</Badge>
