@@ -1,5 +1,6 @@
 <script lang="ts">
   import { asset } from "$app/paths";
+  import type { Snippet } from "svelte";
   import Lightbox from "./Lightbox.svelte";
 
   type Shot = {
@@ -16,7 +17,14 @@
     heading,
     text,
     shot,
-  }: { id: string; heading: string; text: string[]; shot: Shot } = $props();
+    children,
+  }: {
+    id: string;
+    heading: string;
+    text: string[];
+    shot?: Shot;
+    children?: Snippet;
+  } = $props();
 </script>
 
 <section
@@ -30,15 +38,19 @@
     {/each}
   </div>
 
-  <Lightbox
-    src={asset(`/screenshots/${shot.name}.webp`)}
-    srcSm={asset(`/screenshots/${shot.name}-sm.webp`)}
-    alt={shot.alt}
-    width={shot.width}
-    height={shot.height}
-    sizes="(min-width: 1200px) 840px, (min-width: 768px) 70vw, 200vw"
-    class="block aspect-[4/3] w-full overflow-hidden rounded-lg border border-line {shot.frameClass ??
-      'md:aspect-auto'}"
-    imgClass="h-auto w-[200%] max-w-none {shot.imgClass ?? 'md:w-full'}"
-  />
+  {#if shot}
+    <Lightbox
+      src={asset(`/screenshots/${shot.name}.webp`)}
+      srcSm={asset(`/screenshots/${shot.name}-sm.webp`)}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      sizes="(min-width: 1200px) 840px, (min-width: 768px) 70vw, 200vw"
+      class="block aspect-[4/3] w-full overflow-hidden rounded-lg border border-line {shot.frameClass ??
+        'md:aspect-auto'}"
+      imgClass="h-auto w-[200%] max-w-none {shot.imgClass ?? 'md:w-full'}"
+    />
+  {:else}
+    {@render children?.()}
+  {/if}
 </section>
