@@ -1,6 +1,7 @@
 import type { PageServerLoad } from "./$types";
 import type { GitHubRelease } from "$lib/github-api";
 import { releaseChannel } from "$lib/server/release-channel";
+import { platformUtils } from "$lib/platform.utils";
 
 type CachedData = {
   releases: GitHubRelease[];
@@ -77,7 +78,15 @@ async function fetchReleases(): Promise<{
   }
 }
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ request, setHeaders }) => {
   const { releases, latestVersion } = await fetchReleases();
-  return { version: latestVersion, releases, channel: releaseChannel };
+  const platform = platformUtils.detect(request.headers.get("user-agent"));
+  setHeaders({ vary: "User-Agent" });
+  return {
+    version: latestVersion,
+    releases,
+    channel: releaseChannel,
+    platform,
+    heroDownload: platformUtils.download(platform, releases[0]),
+  };
 };
