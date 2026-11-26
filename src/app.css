@@ -96,6 +96,22 @@
   letter-spacing: -0.01em;
 }
 
+@utility cta {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--logo);
+  padding: 0 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+
+  &:hover {
+    background: color-mix(in srgb, var(--logo) 88%, white);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

@@ -1,37 +1,11 @@
 <script lang="ts">
   import { asset } from "$app/paths";
-  import { page } from "$app/state";
-  import { Download, Search, Share } from "lucide-svelte";
+  import { Download, Search } from "lucide-svelte";
+  import ShareLinkButton from "./ShareLinkButton.svelte";
 
   const QUERY = "is:commander id<=rg pow>=5";
-  const SHARE_LABELS = {
-    idle: "Send me the link",
-    copied: "Link copied",
-    failed: "Open tcg-lightning.com on your computer",
-  };
 
   let { mobile }: { mobile: boolean } = $props();
-
-  let shareState = $state<keyof typeof SHARE_LABELS>("idle");
-
-  async function shareLink(): Promise<void> {
-    const url = page.url.origin;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "TCG Lightning", url });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError")
-          return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      shareState = "copied";
-    } catch {
-      shareState = "failed";
-    }
-  }
 </script>
 
 <section id="hero" class="overflow-hidden" style:--chars={QUERY.length}>
@@ -68,10 +42,7 @@
     </div>
 
     {#if mobile}
-      <button type="button" class="cta mt-6" onclick={shareLink}>
-        <Share class="size-5" aria-hidden="true" />
-        <span aria-live="polite">{SHARE_LABELS[shareState]}</span>
-      </button>
+      <ShareLinkButton id="hero-share" class="mt-6" />
     {:else}
       <a href="#download" class="cta mt-6">
         <Download class="size-5" aria-hidden="true" />
@@ -117,22 +88,6 @@
     margin-left: 1px;
     background: var(--logo);
     vertical-align: text-bottom;
-  }
-
-  .cta {
-    display: inline-flex;
-    height: 3rem;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: var(--radius);
-    background: var(--logo);
-    padding: 0 1.25rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .cta:hover {
-    background: color-mix(in srgb, var(--logo) 88%, white);
   }
 
   @media (prefers-reduced-motion: no-preference) {

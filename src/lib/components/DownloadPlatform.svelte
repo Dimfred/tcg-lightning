@@ -1,0 +1,70 @@
+<script lang="ts">
+  import type { Component } from "svelte";
+  import { Download } from "lucide-svelte";
+  import type { Os, OsDownloads } from "$lib/platform.utils";
+  import AppleIcon from "$lib/components/icons/AppleIcon.svelte";
+  import LinuxIcon from "$lib/components/icons/LinuxIcon.svelte";
+  import WindowsIcon from "$lib/components/icons/WindowsIcon.svelte";
+
+  const ICONS: Record<Os, Component<{ class?: string }>> = {
+    windows: WindowsIcon,
+    macos: AppleIcon,
+    linux: LinuxIcon,
+  };
+  const HINTS: Partial<Record<Os, string>> = {
+    windows:
+      "Windows SmartScreen may warn about the installer. Choose More info, then Run anyway.",
+  };
+  const PACKAGE_MANAGERS: Partial<Record<Os, string>> = {
+    macos: "brew install Dimfred/tap/tcg-lightning",
+    linux: "paru -Sy tcg-lightning-bin",
+  };
+
+  let { download, staging }: { download: OsDownloads; staging: boolean } =
+    $props();
+
+  const Icon = $derived(ICONS[download.os]);
+</script>
+
+<li
+  id="download-{download.os}"
+  class="grid gap-4 border-b border-line py-6 last:border-b-0 md:grid-cols-[15rem_1fr]"
+>
+  <div class="flex items-center gap-3 self-start md:h-12">
+    <Icon class="size-6 text-bone" />
+    <span class="text-lead text-bone">{download.name}</span>
+    {#if download.detected}
+      <span class="whitespace-nowrap text-small text-mist">Your system</span>
+    {/if}
+  </div>
+
+  <div>
+    {#if download.installers.length === 0}
+      <p class="text-mist md:leading-[3rem]">
+        Not available in this release yet
+      </p>
+    {:else}
+      <div class="flex flex-wrap gap-3">
+        {#each download.installers as installer (installer.url)}
+          <a
+            href={installer.url}
+            class={installer.primary
+              ? "cta"
+              : "inline-flex h-12 items-center gap-2 rounded-md border border-line px-5 text-bone hover:bg-ink"}
+          >
+            <Download class="size-5" aria-hidden="true" />
+            {installer.label}
+          </a>
+        {/each}
+      </div>
+      {#if HINTS[download.os]}
+        <p class="mt-3 text-small text-mist">{HINTS[download.os]}</p>
+      {/if}
+      {#if !staging && PACKAGE_MANAGERS[download.os]}
+        <code class="mt-3 block font-mono text-small text-mist"
+          >{PACKAGE_MANAGERS[download.os]}</code
+        >
+      {/if}
+    {/if}
+  </div>
+</li>

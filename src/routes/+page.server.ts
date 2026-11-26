@@ -2,6 +2,7 @@ import type { PageServerLoad } from "./$types";
 import type { GitHubRelease } from "$lib/github-api";
 import { releaseChannel } from "$lib/server/release-channel";
 import { platformUtils } from "$lib/platform.utils";
+import { releaseUtils } from "$lib/release.utils";
 
 type CachedData = {
   releases: GitHubRelease[];
@@ -14,10 +15,6 @@ const GITHUB_API_URL =
   "https://api.github.com/repos/dimfred/tcg-lightning/releases";
 
 let cache: CachedData | null = null;
-
-function parseVersion(tagName: string): string {
-  return tagName.startsWith("v") ? tagName.slice(1) : tagName;
-}
 
 async function fetchReleases(): Promise<{
   releases: GitHubRelease[];
@@ -45,12 +42,14 @@ async function fetchReleases(): Promise<{
 
     const allReleases = (await response.json()) as GitHubRelease[];
     const staging = releaseChannel === "staging";
-    const releases = allReleases.filter(
-      (release) => release.prerelease === staging,
+    const releases = releaseUtils.supported(
+      allReleases.filter((release) => release.prerelease === staging),
     );
 
     const latestVersion =
-      releases.length > 0 ? parseVersion(releases[0].tag_name) : "latest";
+      releases.length > 0
+        ? releaseUtils.version(releases[0].tag_name)
+        : "latest";
 
     // Update cache
     cache = {

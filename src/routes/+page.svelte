@@ -63,4 +63,5 @@
   version={data.version}
   releases={data.releases}
   channel={data.channel}
+  platform={data.platform}
 />

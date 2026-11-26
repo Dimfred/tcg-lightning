@@ -8,17 +8,50 @@ export type Platform =
   | "mobile"
   | "unknown";
 
-export type PlatformDownload = {
-  label: string;
-  url: string;
+export type Os = "windows" | "macos" | "linux";
+
+type Arch = "x64" | "arm64";
+
+export type Installer = { label: string; url: string; primary: boolean };
+
+export type OsDownloads = {
+  os: Os;
+  name: string;
+  detected: boolean;
+  installers: Installer[];
 };
 
-const INSTALLERS: Record<string, { name: string; asset: RegExp }> = {
-  macos: { name: "macOS", asset: /_aarch64\.dmg$/ },
-  windows: { name: "Windows", asset: /_x64-setup\.exe$/ },
-  "linux-x64": { name: "Linux", asset: /_amd64\.deb$/ },
-  "linux-arm64": { name: "Linux", asset: /_arm64\.deb$/ },
-};
+const OSES: {
+  os: Os;
+  name: string;
+  installers: { label: string; arch: Arch; asset: RegExp }[];
+}[] = [
+  {
+    os: "windows",
+    name: "Windows",
+    installers: [
+      { label: "Installer (x64)", arch: "x64", asset: /_x64-setup\.exe$/ },
+      { label: "Installer (ARM)", arch: "arm64", asset: /_arm64-setup\.exe$/ },
+    ],
+  },
+  {
+    os: "macos",
+    name: "macOS",
+    installers: [
+      { label: "Apple silicon (.dmg)", arch: "arm64", asset: /_aarch64\.dmg$/ },
+    ],
+  },
+  {
+    os: "linux",
+    name: "Linux",
+    installers: [
+      { label: ".deb (x64)", arch: "x64", asset: /_amd64\.deb$/ },
+      { label: ".deb (ARM)", arch: "arm64", asset: /_arm64\.deb$/ },
+      { label: ".rpm (x64)", arch: "x64", asset: /\.x86_64\.rpm$/ },
+      { label: ".rpm (ARM)", arch: "arm64", asset: /\.aarch64\.rpm$/ },
+    ],
+  },
+];
 
 class PlatformUtils {
   detect(userAgent: string | null): Platform {
@@ -32,15 +65,41 @@ class PlatformUtils {
     return "unknown";
   }
 
-  download(
+  downloads(
     platform: Platform,
     release: GitHubRelease | undefined,
-  ): PlatformDownload | null {
-    const installer = INSTALLERS[platform];
-    if (!installer) return null;
-    const url = findAssetUrl(release, installer.asset);
-    if (!url) return null;
-    return { label: `Download for ${installer.name}`, url };
+  ): OsDownloads[] {
+    const os = this.os(platform);
+    const arch: Arch =
+      platform === "linux-x64" || platform === "windows" ? "x64" : "arm64";
+    const downloads = OSES.map((entry) => {
+      const available = entry.installers.flatMap((installer) => {
+        const url = findAssetUrl(release, installer.asset);
+        return url ? [{ ...installer, url }] : [];
+      });
+      const detected = entry.os === os;
+      const primary = detected
+        ? (available.find((installer) => installer.arch === arch) ??
+          available[0])
+        : undefined;
+      return {
+        os: entry.os,
+        name: entry.name,
+        detected,
+        installers: available.map(({ label, url }) => ({
+          label,
+          url,
+          primary: url === primary?.url,
+        })),
+      };
+    });
+    return downloads.sort((a, b) => Number(b.detected) - Number(a.detected));
+  }
+
+  private os(platform: Platform): Os | null {
+    if (platform === "macos" || platform === "windows") return platform;
+    if (platform === "linux-x64" || platform === "linux-arm64") return "linux";
+    return null;
   }
 }
 
