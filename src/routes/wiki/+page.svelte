@@ -40,9 +40,11 @@
   <meta property="og:title" content={SHARE_TITLE} />
   <meta property="og:description" content={DESCRIPTION} />
   <meta property="og:url" content="{SITE}/wiki" />
+  <meta property="og:image" content="{SITE}/logo_og.webp" />
 
   <meta name="twitter:title" content={SHARE_TITLE} />
   <meta name="twitter:description" content={DESCRIPTION} />
+  <meta name="twitter:image" content="{SITE}/logo_og.webp" />
 
   {#each jsonLd as entry (entry["@type"])}
     {@html `<script type="application/ld+json">${JSON.stringify(entry)}</script>`}
