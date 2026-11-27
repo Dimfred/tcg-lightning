@@ -36,7 +36,7 @@
     heading="Collection"
     points={[
       "Collection tracking",
-      "Import from ManaBox CSV, imported again when the file changes",
+      "Import from ManaBox CSV, reimport on file change",
       "Share your collection with friends",
       "Mobile scanner app coming soon",
     ]}
