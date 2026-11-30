@@ -125,6 +125,7 @@ release-staging: ## publish staging release TAG=vX.Y.Z-rc.N as prerelease (stagi
 	if [ -f "notes/$$version.md" ]; then notes=(--notes-file "notes/$$version.md"); fi
 	ls -lh "$${files[@]}"
 	gh release create "$(TAG)" "$${files[@]}" --title "$(TAG)" "$${notes[@]}" --prerelease
+	$(MAKE) release-aur-staging TAG=$(TAG)
 
 ################################################################################
 # AUR
@@ -171,6 +172,22 @@ release-aur: ## update AUR package with correct version and hash
 	git add PKGBUILD .SRCINFO && \
 	git commit -m "Bump to $$VERSION" && \
 	git push
+
+release-aur-staging: ## update the AUR tcg-lightning-staging-bin package to TAG=vX.Y.Z-rc.N (debs from releases/)
+	@set -euo pipefail
+	if [ -z "$(TAG)" ]; then echo "TAG is required (vX.Y.Z-rc.N)"; exit 1; fi
+	tag="$(TAG:v%=%)"
+	aur=../tcg-lightning-staging-bin
+	if [ ! -d "$$aur" ]; then git clone ssh://aur@aur.archlinux.org/tcg-lightning-staging-bin.git "$$aur"; fi
+	x64=$$(shasum -a 256 "releases/linux-tcg-lightning-staging_$${tag}_amd64.deb" | awk '{print $$1}')
+	arm=$$(shasum -a 256 "releases/linux-tcg-lightning-staging_$${tag}_arm64.deb" | awk '{print $$1}')
+	for file in PKGBUILD .SRCINFO; do
+		sed -e "s/@TAG@/$$tag/g" -e "s/@PKGVER@/$${tag//-/}/g" -e "s/@SHA256_X86_64@/$$x64/g" -e "s/@SHA256_AARCH64@/$$arm/g" \
+			"aur-package-staging/$$file" > "$$aur/$$file"
+	done
+	git -C "$$aur" add PKGBUILD .SRCINFO
+	git -C "$$aur" commit -m "Bump to $$tag"
+	git -C "$$aur" push origin HEAD:master
 
 ################################################################################
 # SEO
