@@ -1,10 +1,12 @@
 <script lang="ts">
   import type { Component } from "svelte";
   import { Download } from "lucide-svelte";
+  import type { ReleaseChannel } from "$lib/github-api";
   import type { Os, OsDownloads } from "$lib/platform.utils";
   import AppleIcon from "$lib/components/icons/AppleIcon.svelte";
   import LinuxIcon from "$lib/components/icons/LinuxIcon.svelte";
   import WindowsIcon from "$lib/components/icons/WindowsIcon.svelte";
+  import CopyCommand from "./CopyCommand.svelte";
 
   const ICONS: Record<Os, Component<{ class?: string }>> = {
     windows: WindowsIcon,
@@ -15,15 +17,26 @@
     windows:
       "Windows SmartScreen may warn about the installer. Choose More info, then Run anyway.",
   };
-  const PACKAGE_MANAGERS: Partial<Record<Os, string>> = {
-    macos: "brew install Dimfred/tap/tcg-lightning",
-    linux: "paru -Sy tcg-lightning-bin",
+  const PACKAGE_MANAGERS: Record<
+    ReleaseChannel,
+    Partial<Record<Os, string>>
+  > = {
+    production: {
+      macos: "brew install Dimfred/tap/tcg-lightning",
+      linux: "paru -Sy tcg-lightning-bin",
+    },
+    staging: {
+      macos: "brew install Dimfred/tap/tcg-lightning-staging",
+    },
   };
 
   let { download, staging }: { download: OsDownloads; staging: boolean } =
     $props();
 
   const Icon = $derived(ICONS[download.os]);
+  const command = $derived(
+    PACKAGE_MANAGERS[staging ? "staging" : "production"][download.os],
+  );
 </script>
 
 <li
@@ -49,7 +62,7 @@
               ? `download-${download.os}-hint`
               : undefined}
             class={installer.primary
-              ? "cta justify-center"
+              ? "cta justify-center px-4"
               : "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line px-5 text-bone hover:bg-ink"}
           >
             <Download class="size-5" aria-hidden="true" />
@@ -66,10 +79,8 @@
           </p>
         {/if}
       </div>
-      {#if !staging && PACKAGE_MANAGERS[download.os]}
-        <code class="mt-3 block font-mono text-small text-mist"
-          >{PACKAGE_MANAGERS[download.os]}</code
-        >
+      {#if command}
+        <CopyCommand {command} id="download-{download.os}-command" />
       {/if}
     {/if}
   </div>

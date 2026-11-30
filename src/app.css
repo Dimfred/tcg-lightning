@@ -126,6 +126,7 @@
   position: relative;
   isolation: isolate;
   padding: 0 1.75rem;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 800;

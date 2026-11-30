@@ -31,7 +31,7 @@ const OSES: {
     name: "Windows",
     installers: [
       { label: "Installer (x64)", arch: "x64", asset: /_x64-setup\.exe$/ },
-      { label: "Installer (ARM)", arch: "arm64", asset: /_arm64-setup\.exe$/ },
+      { label: "Installer (ARM64)", arch: "arm64", asset: /_arm64-setup\.exe$/ },
     ],
   },
   {
@@ -46,9 +46,9 @@ const OSES: {
     name: "Linux",
     installers: [
       { label: ".deb (x64)", arch: "x64", asset: /_amd64\.deb$/ },
-      { label: ".deb (ARM)", arch: "arm64", asset: /_arm64\.deb$/ },
+      { label: ".deb (ARM64)", arch: "arm64", asset: /_arm64\.deb$/ },
       { label: ".rpm (x64)", arch: "x64", asset: /\.x86_64\.rpm$/ },
-      { label: ".rpm (ARM)", arch: "arm64", asset: /\.aarch64\.rpm$/ },
+      { label: ".rpm (ARM64)", arch: "arm64", asset: /\.aarch64\.rpm$/ },
     ],
   },
 ];
