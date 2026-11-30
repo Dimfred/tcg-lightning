@@ -5,5 +5,6 @@ export const handle: Handle = async ({ event, resolve }) =>
     preload: ({ type, path }) =>
       type === "js" ||
       type === "css" ||
-      (type === "font" && /\/hanken-grotesk-latin-wght-normal.*\.woff2$/.test(path)),
+      (type === "font" &&
+        /\/hanken-grotesk-latin-wght-normal.*\.woff2$/.test(path)),
   });
