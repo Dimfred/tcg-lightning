@@ -1,6 +1,7 @@
 <script lang="ts">
   import { asset } from "$app/paths";
   import { Download } from "lucide-svelte";
+  import ShareLinkButton from "./ShareLinkButton.svelte";
 
   let { mobile = false }: { mobile?: boolean } = $props();
 </script>
@@ -30,7 +31,10 @@
     </h1>
 
     {#if mobile}
-      <p class="cta slant mt-10" style:--i={2}>Desktop app only (for now)</p>
+      <div class="slant mt-10 flex flex-col items-center gap-3" style:--i={2}>
+        <ShareLinkButton id="hero-share" />
+        <p class="text-mist">Desktop app only (for now)</p>
+      </div>
     {:else}
       <a href="#download" class="cta slant mt-10" style:--i={2}>
         <Download class="size-5" aria-hidden="true" />

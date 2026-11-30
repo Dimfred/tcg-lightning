@@ -4,6 +4,7 @@
   import type { GitHubRelease, ReleaseChannel } from "$lib/github-api";
   import { platformUtils, type Platform } from "$lib/platform.utils";
   import DownloadPlatform from "./DownloadPlatform.svelte";
+  import ShareLinkButton from "./ShareLinkButton.svelte";
 
   const RELEASES_URL = "https://github.com/dimfred/tcg-lightning/releases";
 
@@ -41,6 +42,7 @@
       <p class="text-mist">No release is available yet.</p>
     {:else if platform === "mobile"}
       <p class="text-lead text-bone">Desktop app only (for now)</p>
+      <ShareLinkButton id="download-share" class="mt-6" />
     {:else}
       <ul class="rounded-lg border border-line bg-slate px-4 md:px-6">
         {#each downloads as download (download.os)}

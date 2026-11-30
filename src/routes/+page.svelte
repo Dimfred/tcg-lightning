@@ -5,7 +5,7 @@
 
   const TITLE = "TCG Lightning - Free MTG Deck Builder | Magic: The Gathering";
   const DESCRIPTION =
-    "Free Magic: The Gathering deck builder for Windows, macOS and Linux. Offline Scryfall search, EDHREC synergies, Commander Spellbook combos and your collection.";
+    "Free Magic: The Gathering deck builder for Windows, macOS and Linux. Offline Scryfall search, EDHREC synergies, Archidekt Spellbook combos and your collection.";
 
   let { data } = $props();
 
@@ -20,7 +20,7 @@
     featureList: [
       "Offline Scryfall card search with the full syntax",
       "Deck editor with format validation, subversions and notes",
-      "EDHREC synergies and Commander Spellbook combos",
+      "EDHREC synergies and Archidekt Spellbook combos",
       "Collection import from ManaBox, compare decks with your collection",
       "Optional account that syncs decks, collections and shortcuts",
       "Import from Archidekt, Cockatrice, MTGO, Moxfield and Arena",

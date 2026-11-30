@@ -14,7 +14,7 @@ TCG Lightning is a desktop app for building Magic: The Gathering decks. Card sea
 ## Features
 - Offline Scryfall card search with the full syntax, results while you type, preferred art per card
 - Deck editor with resizable panels, decks as tabs, subversions, notes and format validation
-- EDHREC synergies and Commander Spellbook combos next to the deck
+- EDHREC synergies and Archidekt Spellbook combos next to the deck
 - Collection import from ManaBox CSV, watched files re-import on change, compare a deck with your collection
 - Optional account: decks, notes, collections and shortcuts sync between devices, friends can see each other's collections
 - Import: Archidekt CSV, Cockatrice, MTGO, plain text (Moxfield and Arena exports)
