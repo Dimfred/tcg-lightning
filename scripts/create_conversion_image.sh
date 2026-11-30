@@ -134,13 +134,6 @@ convert_screenshots() {
         rm /tmp/arrow.png
         echo "  Combined image created"
     fi
-
-    # Recreate symlinks
-    ln -sf overview.webp "$dest_dir/deck-builder.webp"
-    ln -sf overview-sm.webp "$dest_dir/deck-builder-sm.webp"
-    ln -sf combined.webp "$dest_dir/card-search.webp"
-    ln -sf combined-sm.webp "$dest_dir/card-search-sm.webp"
-    echo "  Symlinks updated"
 }
 
 # Convert blog images
