@@ -27,6 +27,7 @@
     },
     staging: {
       macos: "brew install Dimfred/tap/tcg-lightning-staging",
+      linux: "paru -Sy tcg-lightning-staging-bin",
     },
   };
 
