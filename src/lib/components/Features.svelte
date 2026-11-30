@@ -36,7 +36,7 @@
     heading="Collection"
     points={[
       "Collection tracking",
-      "Import from ManaBox CSV, reimport on file change",
+      "Import from ManaBox CSV, auto reimport on file change",
       "Share your collection with friends",
       "Mobile scanner app coming soon",
     ]}
@@ -50,6 +50,15 @@
   <FeatureSection
     id="features-proxy-printing"
     heading="Proxy printing"
-    points={["Print your decks as proxies (coming soon)"]}
+    points={[
+      "PDF generation for proxies",
+      "Corner inpainting for clean card corners",
+    ]}
+    shot={{
+      name: "proxies",
+      alt: "A4 proxy sheet preview with nine full art cards, their corners filled in",
+      width: 1656,
+      height: 1288,
+    }}
   />
 </div>
