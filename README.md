@@ -1,41 +1,11 @@
 # TCG Lightning
 
-![TCG Lightning](static-original/logo_full.png)
+Deck building app for Magic: The Gathering, for macOS, Windows and Linux: [tcg-lightning.com](https://tcg-lightning.com)
 
-A modern, lightning-fast deck building application for Magic: The Gathering.
+This repository only hosts the releases.
 
-**[Visit the Website for more information](https://dimfred.github.io/tcg-lightning/)**
+## Download
 
-## What is TCG Lightning?
-
-TCG Lightning is a powerful deck building tool designed for Magic: The Gathering players who want a fast, intuitive, and feature-rich experience. Built with modern web technologies, it provides an efficient way to search cards, build decks, and manage your collection.
-
-## Key Features
-
-- **Lightning-Fast Search**: Quickly find any card from Magic's extensive library
-- **Modern Interface**: Clean, responsive design that works seamlessly across devices
-- **Intuitive Deck Building**: Build and organize your decks with ease
-- **Custom Proxy Creation**: Create proxies with directly in the app
-
-## Installation
-
-### Arch Linux Users
-
-Install via the AUR:
-
-```bash
-paru -Sy tcg-lightning-bin
-```
-
-### Other Platforms
-
-Download the latest release for your platform from the [Releases](https://github.com/dimfred/tcg-lightning-public/releases) page.
-
-## Links
-
-- **Live App**: [https://dimfred.github.io/tcg-lightning/](https://dimfred.github.io/tcg-lightning-public/)
-- **Releases**: [https://github.com/dimfred/tcg-lightning/releases](https://github.com/dimfred/tcg-lightning/releases)
-
-## License
-
-See LICENSE file for details.
+- **Releases**: [tcg-lightning.com](https://tcg-lightning.com) or the [Releases](https://github.com/Dimfred/tcg-lightning/releases) page
+- **Staging releases** (prereleases `vX.Y.Z-rc.N`): [dev.tcg-lightning.com](https://dev.tcg-lightning.com)
+- **Arch Linux** (AUR): `paru -S tcg-lightning-bin`, staging `paru -S tcg-lightning-staging-bin`
