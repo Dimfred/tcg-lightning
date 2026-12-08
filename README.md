@@ -13,6 +13,6 @@ This repository only hosts the releases.
 ## Support
 
 TCG Lightning is free for you. For me it means server costs and a lot of time and love poured into every release.
-If you enjoy building your decks with it, I'd be happy about your support on [GitHub Sponsors](https://github.com/sponsors/Dimfred) :)
+If you enjoy building your decks with it, I'd be happy about your support on [Ko-fi](https://ko-fi.com/dimfred) or [GitHub Sponsors](https://github.com/sponsors/Dimfred) :)
 
 Cheers, Dimfred
