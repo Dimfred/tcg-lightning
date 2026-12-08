@@ -6,9 +6,10 @@ This repository only hosts the releases.
 
 ## Download
 
-- **Releases**: [tcg-lightning.com](https://tcg-lightning.com) or the [Releases](https://github.com/Dimfred/tcg-lightning/releases) page
-- **Staging releases** (prereleases `vX.Y.Z-rc.N`): [dev.tcg-lightning.com](https://dev.tcg-lightning.com)
-- **Arch Linux** (AUR): `paru -S tcg-lightning-bin`, staging `paru -S tcg-lightning-staging-bin`
+| Channel | Website | GitHub | Homebrew | AUR |
+|---|---|---|---|---|
+| **Stable** | [tcg-lightning.com](https://tcg-lightning.com) | [Releases](https://github.com/Dimfred/tcg-lightning/releases/latest) | `brew install Dimfred/tap/tcg-lightning` | `paru -S tcg-lightning-bin` |
+| **Staging** (prereleases `vX.Y.Z-rc.N`) | [dev.tcg-lightning.com](https://dev.tcg-lightning.com) | [Releases](https://github.com/Dimfred/tcg-lightning/releases) | `brew install Dimfred/tap/tcg-lightning-staging` | `paru -S tcg-lightning-staging-bin` |
 
 ## Support
 
