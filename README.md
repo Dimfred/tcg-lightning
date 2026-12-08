@@ -9,3 +9,7 @@ This repository only hosts the releases.
 - **Releases**: [tcg-lightning.com](https://tcg-lightning.com) or the [Releases](https://github.com/Dimfred/tcg-lightning/releases) page
 - **Staging releases** (prereleases `vX.Y.Z-rc.N`): [dev.tcg-lightning.com](https://dev.tcg-lightning.com)
 - **Arch Linux** (AUR): `paru -S tcg-lightning-bin`, staging `paru -S tcg-lightning-staging-bin`
+
+## Support
+
+TCG Lightning is free. If it helps you build your decks, you can support it on [GitHub Sponsors](https://github.com/sponsors/Dimfred).
