@@ -12,4 +12,7 @@ This repository only hosts the releases.
 
 ## Support
 
-TCG Lightning is free. If it helps you build your decks, you can support it on [GitHub Sponsors](https://github.com/sponsors/Dimfred).
+TCG Lightning is free for you. For me it means server costs and a lot of time and love poured into every release.
+If you enjoy building your decks with it, I'd be happy about your support on [GitHub Sponsors](https://github.com/sponsors/Dimfred) :)
+
+Cheers, Dimfred
